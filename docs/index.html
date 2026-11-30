@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
@@ -126,14 +127,42 @@
             color: var(--muted);
         }
 
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
         .button {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background: #4f46e5;
             color: white;
             padding: 14px 22px;
             border-radius: 12px;
             text-decoration: none;
+            font-family: inherit;
+            font-size: 15px;
             font-weight: 600;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .button:hover {
+            background: #4338ca;
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .button-secondary:hover {
+            background: var(--background);
         }
 
         .notice {
@@ -141,6 +170,31 @@
             color: #312e81;
             border-radius: 16px;
             padding: 18px;
+        }
+
+        .email-address {
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .template {
+            width: 100%;
+            min-height: 150px;
+            resize: vertical;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--background);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .copy-status {
+            color: var(--primary);
+            font-size: 14px;
+            min-height: 24px;
         }
 
         footer {
@@ -184,6 +238,14 @@
                 gap: 14px;
                 font-size: 14px;
             }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
         }
 
     </style>
@@ -216,11 +278,15 @@
 
 <main>
 
+    <!-- Privacy Policy -->
+
     <section id="privacy">
 
         <h2>Privacy Policy</h2>
 
-        <p class="muted">Last updated: November 30, 2026</p>
+        <p class="muted">
+            Last updated: November 30, 2026
+        </p>
 
         <p>
             ItemTrace is an Android lost-and-found application
@@ -261,15 +327,23 @@
 
         <h3>Third-party services</h3>
 
-        <p>ItemTrace uses the following Google services:</p>
+        <p>
+            ItemTrace uses the following Google services:
+        </p>
 
         <ul>
 
-            <li>Firebase Authentication for account management.</li>
+            <li>
+                Firebase Authentication for account management.
+            </li>
 
-            <li>Cloud Firestore for cloud data storage.</li>
+            <li>
+                Cloud Firestore for cloud data storage.
+            </li>
 
-            <li>Google ML Kit for on-device image recognition.</li>
+            <li>
+                Google ML Kit for on-device image recognition.
+            </li>
 
         </ul>
 
@@ -282,10 +356,13 @@
 
         <p>
             Learn more at
+
             <a href="https://firebase.google.com/support/privacy">
                 Firebase Privacy
             </a>
+
             and
+
             <a href="https://policies.google.com/privacy">
                 Google Privacy Policy
             </a>.
@@ -333,6 +410,9 @@
         </p>
 
     </section>
+
+
+    <!-- Terms and Conditions -->
 
     <section id="terms">
 
@@ -396,6 +476,9 @@
 
     </section>
 
+
+    <!-- Account Deletion -->
+
     <section id="delete-account">
 
         <h2>Delete Your ItemTrace Account</h2>
@@ -422,8 +505,15 @@
         <h3>Option 2 — Without installing the app</h3>
 
         <p>
-            Send an account deletion request using the
-            support contact below.
+            Send an account deletion request to our support
+            email address.
+        </p>
+
+        <p class="email-address">
+            kumarmayank0369@gmail.com
+        </p>
+
+        <p>
             Include the email address associated with
             your ItemTrace account.
         </p>
@@ -434,30 +524,99 @@
             Never send your password or verification codes.
         </p>
 
-        <a id="deleteLink"
-           class="button"
-           hidden>
+        <div class="button-group">
 
-            Request account deletion
+            <!-- Open Gmail directly -->
 
-        </a>
+            <a class="button"
+               href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kumarmayank0369%40gmail.com&amp;su=ItemTrace%20Account%20Deletion%20Request&amp;body=Please%20delete%20my%20ItemTrace%20account%20and%20associated%20data.%0A%0ARegistered%20email%20address%3A%20"
+               target="_blank"
+               rel="noopener noreferrer">
 
-        <p id="deleteUnavailable" class="notice">
+                Request account deletion via Gmail
 
-            Support contact is not configured yet.
-            This website is a development version.
+            </a>
+
+            <!-- Open default email application -->
+
+            <a class="button button-secondary"
+               href="mailto:kumarmayank0369@gmail.com?subject=ItemTrace%20Account%20Deletion%20Request&amp;body=Please%20delete%20my%20ItemTrace%20account%20and%20associated%20data.%0A%0ARegistered%20email%20address%3A%20">
+
+                Use another email app
+
+            </a>
+
+        </div>
+
+        <p class="muted">
+
+            These options open an email draft.
+            Enter your registered email address and send
+            the message to submit your request.
 
         </p>
+
+        <h3>Send a request manually</h3>
+
+        <p>
+            If the buttons do not work, open your preferred
+            email service and copy the following information.
+        </p>
+
+        <p>
+            <strong>Subject:</strong>
+            ItemTrace Account Deletion Request
+        </p>
+
+        <textarea id="deletionTemplate"
+                  class="template"
+                  aria-label="Account deletion request template"
+                  readonly>Please delete my ItemTrace account and associated data.
+
+Registered email address:
+
+Thank you.</textarea>
+
+        <div class="button-group">
+
+            <button class="button button-secondary"
+                    type="button"
+                    onclick="copyDeletionRequest()">
+
+                Copy deletion request
+
+            </button>
+
+            <button class="button button-secondary"
+                    type="button"
+                    onclick="copyEmail('deletionStatus')">
+
+                Copy email address
+
+            </button>
+
+        </div>
+
+        <p id="deletionStatus"
+           class="copy-status"
+           role="status"></p>
 
         <h3>Information deleted</h3>
 
         <ul>
+
             <li>Firebase Authentication account.</li>
+
             <li>Lost and found item reports.</li>
+
             <li>Associated item photographs.</li>
+
             <li>Recovery requests and responses.</li>
+
             <li>Blocked-user relationships.</li>
+
             <li>Associated personal account information.</li>
+
         </ul>
 
         <h3>Processing time</h3>
@@ -476,6 +635,9 @@
 
     </section>
 
+
+    <!-- Contact and Support -->
+
     <section id="contact">
 
         <h2>Contact & Support</h2>
@@ -486,19 +648,54 @@
             or technical support.
         </p>
 
-        <p id="supportEmailText">
-            Support email has not been configured.
+        <p class="email-address">
+
+            kumarmayank0369@gmail.com
+
         </p>
 
-        <a id="contactLink"
-           class="button"
-           hidden>
+        <div class="button-group">
 
-            Contact ItemTrace
-        </a>
+            <!-- Direct Gmail link -->
+
+            <a class="button"
+               href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kumarmayank0369%40gmail.com&amp;su=ItemTrace%20Support"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Contact ItemTrace via Gmail
+
+            </a>
+
+            <!-- Default email application -->
+
+            <a class="button button-secondary"
+               href="mailto:kumarmayank0369@gmail.com?subject=ItemTrace%20Support">
+
+                Use another email app
+
+            </a>
+
+            <!-- Copy support email -->
+
+            <button class="button button-secondary"
+                    type="button"
+                    onclick="copyEmail('contactStatus')">
+
+                Copy email address
+
+            </button>
+
+        </div>
+
+        <p id="contactStatus"
+           class="copy-status"
+           role="status"></p>
+
     </section>
 
 </main>
+
 
 <footer>
 
@@ -506,49 +703,62 @@
 
 </footer>
 
+
 <script>
 
-    // A real, monitored public support email is required
-    // before the website is published for production use.
     const supportEmail = "kumarmayank0369@gmail.com";
 
-    const configured =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(supportEmail);
+    // Copy text to the clipboard
 
-    if (configured) {
+    async function copyText(text, statusId) {
 
-        const deleteLink =
-            document.getElementById("deleteLink");
+        const status =
+            document.getElementById(statusId);
 
-        const contactLink =
-            document.getElementById("contactLink");
+        try {
 
-        deleteLink.href =
-            "mailto:" + supportEmail +
-            "?subject=" +
-            encodeURIComponent(
-                "ItemTrace Account Deletion Request"
-            ) +
-            "&body=" +
-            encodeURIComponent(
-                "Please delete my ItemTrace account " +
-                "and associated data.\n\n" +
-                "Registered email address: "
-            );
+            await navigator.clipboard.writeText(text);
 
-        contactLink.href =
-            "mailto:" + supportEmail;
+            status.textContent =
+                "Copied successfully!";
 
-        deleteLink.hidden = false;
-        contactLink.hidden = false;
+        } catch (error) {
 
-        document.getElementById(
-            "deleteUnavailable"
-        ).hidden = true;
+            status.textContent =
+                "Automatic copying is unavailable. " +
+                "Please select and copy the text manually.";
 
-        document.getElementById(
-            "supportEmailText"
-        ).textContent = supportEmail;
+        }
+    }
+
+    // Copy support email address
+
+    function copyEmail(statusId) {
+
+        copyText(
+            supportEmail,
+            statusId
+        );
+    }
+
+    // Copy account deletion request template
+
+    function copyDeletionRequest() {
+
+        const message =
+            document.getElementById(
+                "deletionTemplate"
+            ).value;
+
+        const request =
+            "To: " + supportEmail +
+            "\nSubject: ItemTrace Account Deletion Request" +
+            "\n\n" + message;
+
+        copyText(
+            request,
+            "deletionStatus"
+        );
     }
 
 </script>
